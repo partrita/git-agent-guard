@@ -1,0 +1,5 @@
+git-agent-guard 0.1.0 · mode: staged · 1 file(s) changed · 8 line(s) added · 0 line(s) deleted
+
+Summary: no findings · fail-on: medium → PASS
+
+Result: PASS — 0 finding(s) at or above 'medium' (exit 0)

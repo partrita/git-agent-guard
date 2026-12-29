@@ -1,0 +1,8 @@
+region_code,region_name,country,latency_tier
+REG-001,Demo Region 1,KR,2
+REG-002,Demo Region 2,KR,3
+REG-003,Demo Region 3,KR,4
+REG-004,Demo Region 4,KR,5
+REG-005,Demo Region 5,KR,1
+REG-006,Demo Region 6,KR,2
+REG-007,Demo Region 7,KR,3

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment
+.env
+.env.*
+
+# The demo scenario intentionally ships a placeholder .env to exercise GAG101
+!examples/scenario/agent_commit/.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

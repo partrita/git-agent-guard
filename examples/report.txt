@@ -1,0 +1,105 @@
+git-agent-guard 0.1.0 · mode: staged · 10 file(s) changed · 60 line(s) added · 591 line(s) deleted
+
+Summary: 23 finding(s) — 11 high, 8 medium, 4 low · fail-on: medium → BLOCKED
+
+  GAG101 sensitive-file               high   x3
+  GAG102 credential-pattern           high   x5
+  GAG201 large-binary                 high   x1
+  GAG203 large-deletion               high   x2
+  GAG204 bulk-deletion-total          medium x1
+  GAG301 todo-stub                    medium x5
+  GAG302 not-implemented-stub         medium x2
+  GAG303 debug-leftover               low    x3
+  GAG304 agent-footprint              low    x1
+
+  [high  ] GAG101 sensitive-file · .env
+           staging ".env" is blocked — it matches the sensitive-file pattern ".env"
+           fix: Unstage it (git rm --cached <path>), add the path to .gitignore, and rotate the secret if it was ever real.
+  [high  ] GAG203 large-deletion · data/regions.csv
+           deletes 292 of 300 lines (97%) in one change — above the deletion guard (>200 lines, or ≥50 lines and ≥50% of the file)
+           evidence: status M, -292 / +0 lines
+           fix: Review the deletion (git diff --cached -- <path>), restore what was lost (git checkout HEAD -- <path>), or split it into a deliberate commit.
+  [high  ] GAG101 sensitive-file · deploy/id_rsa
+           staging "deploy/id_rsa" is blocked — it matches the sensitive-file pattern "ssh private key (id_rsa, id_dsa, id_ecdsa, id_ed25519)"
+           fix: Unstage it (git rm --cached <path>), add the path to .gitignore, and rotate the secret if it was ever real.
+  [high  ] GAG101 sensitive-file · deploy/server.pem
+           staging "deploy/server.pem" is blocked — it matches the sensitive-file pattern "private key file (*.pem, *.key, *.p12, *.pfx, *.jks, *.keystore, *.ppk)"
+           fix: Unstage it (git rm --cached <path>), add the path to .gitignore, and rotate the secret if it was ever real.
+  [high  ] GAG201 large-binary · models/embedding_cache.bin
+           binary file is 3.0 MiB (3145728 bytes, 3072 KiB) — above the 512 KiB limit; use Git LFS or keep it out of git
+           evidence: 3145728 bytes
+           fix: Keep it out of git, store it in Git LFS, or generate it at build time.
+  [high  ] GAG102 credential-pattern · src/billing/checkout.py:6 · openai-api-key
+           line looks like a plaintext credential (openai-api-key); value masked as sk-e…0000
+           evidence: OPENAI_API_KEY = "sk-e…0000"
+           fix: Move the value to an environment variable or secret store and rotate the key. Keep only obvious placeholders in tests.
+  [high  ] GAG102 credential-pattern · src/billing/checkout.py:7 · github-token
+           line looks like a plaintext credential (github-token); value masked as ghp_…hold
+           evidence: GITHUB_TOKEN = "ghp_…hold"
+           fix: Move the value to an environment variable or secret store and rotate the key. Keep only obvious placeholders in tests.
+  [high  ] GAG102 credential-pattern · src/billing/checkout.py:8 · aws-access-key-id
+           line looks like a plaintext credential (aws-access-key-id); value masked as AKIA…MPLE
+           evidence: AWS_ACCESS_KEY_ID = "AKIA…MPLE"
+           fix: Move the value to an environment variable or secret store and rotate the key. Keep only obvious placeholders in tests.
+  [high  ] GAG102 credential-pattern · src/billing/checkout.py:9 · sendgrid-api-key
+           line looks like a plaintext credential (sendgrid-api-key); value masked as SG.e…0000
+           evidence: SENDGRID_API_KEY = "SG.e…0000"
+           fix: Move the value to an environment variable or secret store and rotate the key. Keep only obvious placeholders in tests.
+  [high  ] GAG102 credential-pattern · src/billing/checkout.py:10 · generic-assignment
+           line looks like a plaintext credential (generic-assignment); value masked as demo…2222
+           evidence: INTERNAL_API_KEY = "demo…2222"
+           fix: Move the value to an environment variable or secret store and rotate the key. Keep only obvious placeholders in tests.
+  [high  ] GAG203 large-deletion · src/catalog/products.py
+           deletes 295 of 311 lines (95%) in one change — above the deletion guard (>200 lines, or ≥50 lines and ≥50% of the file)
+           evidence: status M, -295 / +1 lines
+           fix: Review the deletion (git diff --cached -- <path>), restore what was lost (git checkout HEAD -- <path>), or split it into a deliberate commit.
+  [medium] GAG204 bulk-deletion-total · (all files)
+           this change deletes 591 lines across 10 file(s) — above the 400-line total guard
+           evidence: -591 lines
+           fix: Inspect the diff summary (git diff --cached --stat), confirm every deletion is intended, or restore from HEAD.
+  [medium] GAG301 todo-stub · src/app/main.py:22
+           added line contains a TODO marker ("# TODO: wire the retry queue once the broker is available") — stub left behind?
+           evidence: # TODO: wire the retry queue once the broker is available
+           fix: Finish the work, or turn the TODO into a tracked issue and remove the marker.
+  [medium] GAG301 todo-stub · src/billing/checkout.py:27
+           added line contains a TODO marker ("# TODO: call the billing service instead of returning a fak…") — stub left behind?
+           evidence: # TODO: call the billing service instead of returning a fake charge id
+           fix: Finish the work, or turn the TODO into a tracked issue and remove the marker.
+  [medium] GAG301 todo-stub · src/features/export.py:8
+           added line contains a TODO marker ("# TODO: implement the CSV writer and header mapping") — stub left behind?
+           evidence: # TODO: implement the CSV writer and header mapping
+           fix: Finish the work, or turn the TODO into a tracked issue and remove the marker.
+  [medium] GAG301 todo-stub · src/features/export.py:9
+           added line contains a TODO marker ("raise NotImplementedError("TODO: implement export_customers…") — stub left behind?
+           evidence: raise NotImplementedError("TODO: implement export_customers")
+           fix: Finish the work, or turn the TODO into a tracked issue and remove the marker.
+  [medium] GAG302 not-implemented-stub · src/features/export.py:9
+           added line leaves an unimplemented stub: NotImplementedError
+           evidence: raise NotImplementedError("TODO: implement export_customers")
+           fix: Implement the function, or leave it out of this commit until it is real.
+  [medium] GAG301 todo-stub · src/features/export.py:14
+           added line contains a TODO marker ("# TODO: implement the order export") — stub left behind?
+           evidence: # TODO: implement the order export
+           fix: Finish the work, or turn the TODO into a tracked issue and remove the marker.
+  [medium] GAG302 not-implemented-stub · src/features/export.py:15
+           added line leaves an unimplemented stub: NotImplementedError
+           evidence: raise NotImplementedError
+           fix: Implement the function, or leave it out of this commit until it is real.
+  [low   ] GAG303 debug-leftover · src/app/main.py:21
+           added line leaves a debug leftover: print("DEBUG
+           evidence: print("DEBUG attempt", attempt)
+           fix: Remove the debug statement before committing.
+  [low   ] GAG303 debug-leftover · src/debug_helpers.py:7
+           added line leaves a debug leftover: breakpoint()
+           evidence: breakpoint()
+           fix: Remove the debug statement before committing.
+  [low   ] GAG303 debug-leftover · src/debug_helpers.py:8
+           added line leaves a debug leftover: print("DEBUG
+           evidence: print("DEBUG value:", value)
+           fix: Remove the debug statement before committing.
+  [low   ] GAG304 agent-footprint · src/debug_helpers.py:12
+           added line carries an AI-agent attribution footer: Generated with [Claude Code]
+           evidence: # 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+           fix: Remove the attribution line if it was not intentional.
+
+Result: BLOCKED — 19 finding(s) at or above 'medium' (exit 1)
