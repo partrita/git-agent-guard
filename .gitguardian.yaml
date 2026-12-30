@@ -1,0 +1,9 @@
+version: 2
+
+secret:
+  ignored_paths:
+    - "examples/scenario/agent_commit/**"
+    - "tests/conftest.py"
+    - "tests/test_modes.py"
+    - "tests/test_patterns.py"
+    - "tests/test_scanning.py"
