@@ -1,6 +1,6 @@
 {
   "tool": "git-agent-guard",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "mode": "staged",
   "ref": null,
   "fail_on": "medium",

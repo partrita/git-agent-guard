@@ -7,12 +7,21 @@
 #
 # Usage:
 #   examples/run_demo.sh
-#   GIT_AGENT_GUARD="python -m git_agent_guard" examples/run_demo.sh
+#   GIT_AGENT_GUARD="/path/to/git-agent-guard" examples/run_demo.sh
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="$(cd "$HERE/.." && pwd)"
 SCENARIO="$HERE/scenario"
-IFS=' ' read -r -a GUARD <<< "${GIT_AGENT_GUARD:-git-agent-guard}"
+if [ -n "${GIT_AGENT_GUARD:-}" ]; then
+  GUARD="$GIT_AGENT_GUARD"
+elif [ -x "$REPO/target/x86_64-unknown-linux-musl/release/git-agent-guard" ]; then
+  GUARD="$REPO/target/x86_64-unknown-linux-musl/release/git-agent-guard"
+elif [ -x "$REPO/target/release/git-agent-guard" ]; then
+  GUARD="$REPO/target/release/git-agent-guard"
+else
+  GUARD="git-agent-guard"
+fi
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -75,14 +84,14 @@ PY
 git add -A
 
 blocked=0
-"${GUARD[@]}" check --staged --quiet --format text --output "$HERE/report.txt" || blocked=$?
+"$GUARD" check --staged --quiet --format text --output "$HERE/report.txt" || blocked=$?
 if [ "$blocked" -ne 1 ]; then
   echo "error: expected exit 1 from the blocked demo, got $blocked" >&2
   exit 1
 fi
-"${GUARD[@]}" check --staged --quiet --format markdown --output "$HERE/report.md" || true
-"${GUARD[@]}" check --staged --quiet --format json --output "$HERE/report.json" || true
-"${GUARD[@]}" install-hook > "$HERE/pre-commit.sample" 2>/dev/null
+"$GUARD" check --staged --quiet --format markdown --output "$HERE/report.md" || true
+"$GUARD" check --staged --quiet --format json --output "$HERE/report.json" || true
+"$GUARD" install-hook > "$HERE/pre-commit.sample" 2>/dev/null
 
 # ---------- 3. clean pass: stage only one tidy new file ----------------------------
 git reset -q
@@ -97,6 +106,6 @@ def format_cents(cents: int) -> str:
     return f"${cents / 100:.2f}"
 EOF
 git add src/utils_format.py
-"${GUARD[@]}" check --staged --quiet --format text --output "$HERE/pass_report.txt"
+"$GUARD" check --staged --quiet --format text --output "$HERE/pass_report.txt"
 
 echo "wrote report.txt, report.md, report.json, pass_report.txt and pre-commit.sample to $HERE"

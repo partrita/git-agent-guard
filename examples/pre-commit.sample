@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# git-agent-guard pre-commit hook (v0.1.0)
+# git-agent-guard pre-commit hook (v0.2.0)
 # Blocks AI-agent leftovers (TODO stubs, plaintext keys, giant binaries, mass deletions,
 # sensitive files) before they reach git history. Delete this file to disable the hook.
 # Tool: https://github.com/partrita/git-agent-guard
