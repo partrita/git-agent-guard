@@ -467,4 +467,4 @@ tests/         pytest suite (stdlib only, 220 tests)
 
 ## License
 
-MIT © 2026 Kim Taeyun — see [LICENSE](LICENSE).
+MIT © 2026 Taeyoon Kim — see [LICENSE](LICENSE).
